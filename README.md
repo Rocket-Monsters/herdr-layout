@@ -5,9 +5,7 @@ split and your commands already running.
 
 ```
 ┌──────────┬──────────┐
-│  claude  │          │
-├──────────┤ lazygit  │
-│  shell   │          │
+│  claude  │  shell   │
 └──────────┴──────────┘
 ```
 
@@ -25,11 +23,11 @@ Works on macOS, Linux and Windows with nothing extra to install.
 
    ```
    -      -  -  claude
-   right  0  -  lazygit
-   down   0  -  -
+   right  0  -  -
    ```
 
-3. Create a worktree in herdr. It opens with the layout above.
+3. Create a worktree in herdr. It opens with the layout above. The layout is applied once,
+   when the worktree is created; tabs and panes you open later are left alone.
 
 Commit `.herdr-layout` so everyone on the project gets the same layout. More layouts are in
 [`examples.herdr-layout`](examples.herdr-layout).
@@ -52,9 +50,9 @@ split  of  ratio  command
 
 On the first line only `command` counts. Lines starting with `#` and blank lines are ignored.
 
-Line order matters. In the quick start example, splitting pane `0` right first makes two
-columns, then splitting pane `0` down stacks the left one. Swap those two lines and you get
-two panes on top and one full-width pane below.
+Line order matters. In example 1 of [`examples.herdr-layout`](examples.herdr-layout),
+splitting pane `0` right first makes two columns, then splitting pane `0` down stacks the left
+one. Swap those two lines and you get two panes on top and one full-width pane below.
 
 ### Setup steps
 
