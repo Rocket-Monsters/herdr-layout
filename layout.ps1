@@ -25,6 +25,13 @@ if (-not $layout) { [Console]::Error.WriteLine('no .herdr-layout, skipping'); ex
 [Console]::Error.WriteLine("layout: $layout")
 $wt = $data.worktree.path
 
+# Once per worktree: a marker in the worktree's git dir stops a re-fired event from
+# stacking a second layout on a workspace that already has one.
+$gd = if ($wt) { & git -C $wt rev-parse --absolute-git-dir 2>$null } else { $null }
+$mark = Join-Path $(if ($gd) { $gd } else { $wt }) 'herdr-layout.done'
+if (Test-Path -LiteralPath $mark) { [Console]::Error.WriteLine("layout already applied ($mark), skipping"); exit 0 }
+New-Item -ItemType File -Path $mark -Force | Out-Null
+
 # "run <command>": a one-off setup step in the worktree, not a pane. A failure is logged
 # and the layout carries on.
 function Invoke-Setup($c) {

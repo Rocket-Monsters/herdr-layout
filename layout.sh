@@ -22,6 +22,12 @@ done
 echo "layout: $layout" >&2
 wt=$(field path "$ev")
 
+# Once per worktree: a marker in the worktree's git dir stops a re-fired event from
+# stacking a second layout on a workspace that already has one.
+mark="$(git -C "$wt" rev-parse --absolute-git-dir 2>/dev/null || echo "$wt")/herdr-layout.done"
+[ ! -e "$mark" ] || { echo "layout already applied ($mark), skipping" >&2; exit 0; }
+: > "$mark"
+
 id_0=$(field pane_id "$("$h" pane list --workspace "$ws")")
 i=0
 tr -d '\r' < "$layout" | while read -r line || [ -n "$line" ]; do
